@@ -1,8 +1,6 @@
 package br.com.ms_checkin.checkin.model;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 
 @Entity
 public class Reserva {
@@ -10,11 +8,14 @@ public class Reserva {
     @GeneratedValue
     private Long id;
 
-    // simplified references to other modules: store ids instead of full objects
     private Long passengerId;
     private Long flightId;
 
     private boolean checkedIn;
+
+    @OneToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "checkIn_id", unique = true)
+    private CheckIn checkIn;
 
     public Long getId() {
         return id;

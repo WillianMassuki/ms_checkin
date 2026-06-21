@@ -1,9 +1,6 @@
 package br.com.ms_checkin.checkin.model;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.Id;
-import jakarta.persistence.OneToOne;
+import jakarta.persistence.*;
 
 @Entity
 public class CartaoEmbarque {
@@ -13,11 +10,10 @@ public class CartaoEmbarque {
 
     private String codigo;
 
-    /*
-    @OneToOne
+    // Fetch LAZY para performance e JoinColumn com UNIQUE para garantir a restrição 1:1
+    @OneToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "checkin_id", unique = true)
     private CheckIn checkIn;
-
-     */
 
     public Long getId() {
         return id;

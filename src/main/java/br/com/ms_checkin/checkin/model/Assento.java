@@ -1,16 +1,20 @@
 package br.com.ms_checkin.checkin.model;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 
 @Entity
 public class Assento {
     @Id
     @GeneratedValue
     private Long id;
+
     private String number;
+
     private boolean occupied;
+
+    @OneToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "checkIn_id", unique = true)
+    private CheckIn checkIn;
 
     public Long getId() {
         return id;
